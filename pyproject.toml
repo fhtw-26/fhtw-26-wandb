@@ -1,0 +1,44 @@
+[project]
+name = "wandb-lab-6"
+version = "0.1.0"
+description = "Experiment tracking, artifacts, and LLM evaluation with W&B and Weave"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "torch>=2.6,<3",
+  "torchvision>=0.21,<1",
+  "wandb==0.31.3",
+  "weave==0.54.1",
+  "transformers==5.26.0",
+  "datasets==5.2.0",
+  "accelerate>=1,<2",
+  "langchain==1.5.2",
+  "langchain-openai==1.8.7",
+  "openai==3.65.0",
+  "openai-agents==0.26.2",
+  "matplotlib>=3.9,<4",
+  "numpy>=2,<3",
+  "tqdm>=4.66,<5",
+  "python-dotenv>=1,<2",
+  "tenacity>=9,<10",
+  "nbformat>=5.10.4,<6",
+  "jupyterlab>=4,<5",
+  "ipykernel>=6,<8",
+  "ipywidgets>=8,<9",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "pytest-asyncio>=1,<2", "nbclient>=0.10,<1"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform != 'darwin'" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
