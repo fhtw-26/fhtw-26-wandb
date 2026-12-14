@@ -29,15 +29,15 @@ uv run jupyter lab
 
 The repository includes a shared course `.env`. The notebooks load it automatically, including in Codespaces created by students with read access to this repository. No Codespaces-secret permissions or separate credential setup are required to load these values. Template copies also include the file.
 
-Use the existing course account you have access to, or your own W&B account. **A free account supports the online dashboard, experiment tracking, and Weave tracing/evaluation within its plan limits**; a paid subscription is not required for these exercises. See the [official plan comparison](https://www.coreweave.com/forge-pricing).
+All notebooks use the shared course W&B account and the [fh-technikum-wien team](https://forge.coreweave.com/wandb/fh-technikum-wien) by default. Students do not need to enter a personal API key. Experiment runs, sweeps, artifacts, and Weave traces use this team; the existing project names are preserved. Browser access to the dashboard still depends on the project visibility and your signed-in account. You can also use your own W&B account. **A free account supports the online dashboard, experiment tracking, and Weave tracing/evaluation within its plan limits**; a paid subscription is not required for these exercises. See the [official plan comparison](https://www.coreweave.com/forge-pricing).
 
-For personal credentials, set environment variables; they take precedence over the shared `.env`. Restart the notebook kernel after changing configuration. `.env.example` is a reference, so do not copy it over the supplied `.env` during normal course setup.
+For personal credentials, set `WANDB_API_KEY` and `WANDB_ENTITY` in your environment to an account and namespace you can access; environment variables take precedence over the shared `.env`. Existing Codespaces secrets or exported variables can therefore override the course configuration. Restart the notebook kernel after changing configuration. `.env.example` is a reference, so do not copy it over the supplied `.env` during normal course setup.
 
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `WANDB_MODE` | `online` | Upload runs to the dashboard and enable Weave tracing. Set `offline` to save runs locally. |
 | `WANDB_API_KEY` | course `.env` | Shared course W&B credential; override in the environment to use your own. |
-| `WANDB_ENTITY` | empty | Optional personal/team namespace you can access. |
+| `WANDB_ENTITY` | `fh-technikum-wien` | Course team for experiment tracking, sweeps, and Weave. Override to use another namespace you can access. |
 | `OPENAI_API_KEY` | course `.env` | Shared course OpenAI credential. Live LLM cells use it unless overridden or explicitly disabled. |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model available to your OpenAI project; examples use its tool-calling and sampling options. |
 | `LAB_PROFILE` | `smoke` | Small datasets and short CPU runs. Set `full` for the larger training exercises. |
@@ -89,4 +89,4 @@ To intentionally update dependencies, run `uv lock --upgrade`, rerun the local c
 
 ## Shared course credentials
 
-The root `.env` is intentionally tracked for distribution to course participants. Anyone with repository read access receives its credentials. The included OpenAI key passed the live notebook tests. The included W&B key returned HTTP 401 during the latest check and needs a working replacement for dashboard uploads; loading it from `.env` does not fix that authentication failure. Offline checks remain available without cloud authentication.
+The root `.env` is intentionally tracked for distribution to course participants. Anyone with repository read access receives its credentials. The W&B key authenticates as the shared course account, rather than as an anonymous user. The account must have write access to `fh-technikum-wien`. All notebooks load the same configuration through `lab_helpers.configure()`. Offline checks remain available without cloud authentication.
