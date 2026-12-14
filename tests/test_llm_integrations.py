@@ -12,14 +12,15 @@ from openai import AsyncOpenAI, OpenAI
 ROOT = Path(__file__).resolve().parents[1]
 
 
-async def definitions(monkeypatch, relative, indices):
+async def definitions(monkeypatch, relative, cell_ids):
     monkeypatch.setenv('OPENAI_API_KEY', '')
     monkeypatch.setenv('WANDB_MODE', 'offline')
     monkeypatch.chdir(ROOT)
     namespace = {'__name__': '__main__'}
     notebook = nbformat.read(ROOT / relative, as_version=4)
-    for index in indices:
-        code = compile(notebook.cells[index].source, relative, 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
+    cells = {cell.id: cell for cell in notebook.cells}
+    for cell_id in cell_ids:
+        code = compile(cells[cell_id].source, relative, 'exec', flags=ast.PyCF_ALLOW_TOP_LEVEL_AWAIT)
         result = eval(code, namespace)
         if inspect.isawaitable(result):
             await result
@@ -29,7 +30,10 @@ async def definitions(monkeypatch, relative, indices):
 async def test_agents_notebook_executes_tools_and_collects_usage(monkeypatch):
     from agents import OpenAIResponsesModel
 
-    ns = await definitions(monkeypatch, '33-llm/03-openai-agents-wandb.ipynb', [1, 2, 3, 5, 7])
+    ns = await definitions(monkeypatch, '33-llm/03-openai-agents-wandb.ipynb', [
+        'lab-bootstrap', 'llm-settings', 'system-prompt', 'agent-definition',
+        'generation-helper', 'worlds', 'creative-chain', 'tool-agent-definition',
+    ])
     requests = []
 
     def respond(request):
@@ -58,16 +62,23 @@ async def test_agents_notebook_executes_tools_and_collects_usage(monkeypatch):
         agent = ns['tool_agent']
         agent.model = OpenAIResponsesModel('gpt-4o-mini', openai_client=client)
         result = await ns['run_agent_with_retry'](agent, 'Create a hero name.', max_turns=6)
+        ns['creative_agent'].model = OpenAIResponsesModel('gpt-4o-mini', openai_client=client)
+        chain_result = await ns['run_creative_chain']('hero')
     assert result.final_output == 'Moss Knight'
     assert result.context_wrapper.usage.total_tokens == 45
-    assert len(requests) == 3
-    outputs = [item for item in requests[-1]['input'] if item.get('type') == 'function_call_output']
+    assert len(requests) == 4
+    assert chain_result == 'Moss Knight'
+    assert 'fantasy world description:' in json.dumps(requests[-1]['input'])
+    outputs = [item for item in requests[2]['input'] if item.get('type') == 'function_call_output']
     assert len(outputs) == 2
     assert 'True' in outputs[-1]['output'] or 'true' in outputs[-1]['output']
 
 
 async def test_chat_and_langchain_notebook_complete_tool_round_trips(monkeypatch):
-    ns = await definitions(monkeypatch, '33-llm/04-llm-eval-tracking.ipynb', [1, 2, 3, 5])
+    ns = await definitions(monkeypatch, '33-llm/04-llm-eval-tracking.ipynb', [
+        'lab-bootstrap', 'llm-settings', 'openai-client', 'system-prompt',
+        'generation-functions', 'worlds', 'creative-chain', 'langchain-tools',
+    ])
     requests = []
 
     def respond(request):
@@ -98,6 +109,8 @@ async def test_chat_and_langchain_notebook_complete_tool_round_trips(monkeypatch
                 'completion_tokens': 5, 'prompt_tokens': 10, 'total_tokens': 15,
                 'completion_tokens_details': None, 'prompt_tokens_details': None,
             }}
+            assert ns['run_creative_chain']('hero') == 'Moss Knight'
+            assert 'fantasy world description:' in requests[-1]['messages'][-1]['content']
             model = ns['ChatOpenAI'](model='gpt-4o-mini', api_key='offline-test',
                                     http_client=http_client, max_tokens=128, timeout=30, max_retries=0)
             agent = ns['create_agent'](model=model, tools=[ns['pick_world'], ns['validate_name']])
@@ -105,4 +118,4 @@ async def test_chat_and_langchain_notebook_complete_tool_round_trips(monkeypatch
                                   config={'recursion_limit': 12})
     assert result['messages'][-1].content == 'Moss Knight'
     assert len([message for message in result['messages'] if message.type == 'tool']) == 2
-    assert len(requests) == 4
+    assert len(requests) == 5
