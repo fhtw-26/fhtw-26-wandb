@@ -23,7 +23,7 @@ uv run python -m ipykernel install --user --name wandb-lab-6 --display-name "W&B
 uv run jupyter lab
 ```
 
-`uv` can install the required Python version automatically. The lock selects CPU PyTorch wheels on Linux and Windows, keeping Codespaces practical. macOS uses the standard PyTorch wheels. The exercises default to CPU-compatible smoke settings; a CUDA installation is an optional, separate environment change, not required for this lab.
+`uv` can install the required Python version automatically. The lock selects CPU PyTorch wheels on Linux and Windows, keeping Codespaces practical. macOS uses the standard PyTorch wheels. The notebooks retain their original training settings. Full diffusion training can take a long time on CPU. The local notebook checker reduces workloads only in temporary in-memory copies; it does not change the student notebooks.
 
 ## Course configuration
 
@@ -40,8 +40,7 @@ For personal credentials, set `WANDB_API_KEY` and `WANDB_ENTITY` in your environ
 | `WANDB_ENTITY` | `fh-technikum-wien` | Course team for experiment tracking, sweeps, and Weave. Override to use another namespace you can access. |
 | `OPENAI_API_KEY` | course `.env` | Shared course OpenAI credential. Live LLM cells use it unless overridden or explicitly disabled. |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model available to your OpenAI project; examples use its tool-calling and sampling options. |
-| `LAB_PROFILE` | `smoke` | Small datasets and short CPU runs. Set `full` for the larger training exercises. |
-| `WANDB_MODEL_ARTIFACT` | empty | Optional accessible model artifact, e.g. `your-entity/sdc-sprite-diffusion/sprite-diffusion-v2:latest`. |
+| `WANDB_MODEL_ARTIFACT` | empty | Optional accessible model artifact, e.g. `fh-technikum-wien/fhtw_dsc_sprite_diffusion/<run-id>_context_model:v0`. |
 
 **W&B offline mode does not disable OpenAI calls.** If `OPENAI_API_KEY` is set, the LLM examples make real requests and may incur charges. Weave cloud traces are disabled in offline mode; this is not a local Weave trace store. In online mode, the Agents example routes its traces to Weave and replaces the default OpenAI trace exporter.
 
@@ -51,25 +50,21 @@ Online tracking needs access to the chosen entity and projects. Prompts, outputs
 
 ## Notebook order
 
-These are **student notebooks**. Follow the explanations and cells in order. Worked examples are followed by tasks where you uncomment logging code, fill in settings, modify a prompt or tool, or compare experiments. `UNCOMMENT HERE` and `TODO` markers are intentional: complete them and rerun the edited definition cells before continuing. In the sprite-classification notebook, metric charts remain empty until you enable the logging blocks, and you must also enable the explicit run finish.
-
-The original progression is preserved: configuration → run → metrics → comparisons; diffusion training → checkpoint/artifact → DDPM/DDIM → tables; simple LLM generations → traced creative chain → agents with tools; and Weave functions → nested calls/errors → objects/models/datasets → retrieval → evaluation. The smaller default workloads keep these steps practical on a CPU.
-
 | Notebook | What to observe |
 | --- | --- |
 | [Basic example](1-basic_example/basic-example.ipynb) | Log simulated loss and accuracy with a run configuration. |
-| [Sprite classification](31-intro/01_intro_starter.ipynb) | Uncomment training/validation logging and run finishing; change the learning rate, complete two configuration exercises, and compare runs. |
+| [Sprite classification](31-intro/01_intro_starter.ipynb) | Compare configurations on the same reproducible training/validation split. |
 | [Diffusion training](32-diffusion/02_diffusion_training_starter.ipynb) | Train a small conditional U-Net, log generated images, and save a versioned checkpoint. |
-| [Diffusion sampling](32-diffusion/03_diffusion_sampling_starter.ipynb) | Load the checkpoint, compare DDPM/DDIM in a table, and experiment with class mixing. **Run training first.** |
-| [OpenAI Agents](33-llm/03-openai-agents-wandb.ipynb) | Collect generations in Tables, trace the explicit world-selection chain, then inspect an agent with tools. Modify its prompts and validation rule. |
-| [LLM evaluation and LangChain](33-llm/04-llm-eval-tracking.ipynb) | Compare simple generations, a traced creative chain, and a LangChain tool agent. Change settings and inspect the differences. |
+| [Diffusion sampling](32-diffusion/03_diffusion_sampling_starter.ipynb) | Load that checkpoint and compare DDPM with fewer-step DDIM sampling. **Run training first.** |
+| [OpenAI Agents](33-llm/03-openai-agents-wandb.ipynb) | Collect generations in Tables, build the original manual Trace tree, then inspect an agent with tools. |
+| [LLM evaluation and LangChain](33-llm/04-llm-eval-tracking.ipynb) | Collect generations, build the original manual Trace chain, and use the LangChain tools. |
 | [Small LLM fine-tuning](33-llm/05_train_llm_starter.ipynb) | Fine-tune TinyStories-33M with correctly masked padding labels. Downloads a public Hugging Face model and dataset; no OpenAI key needed. |
-| [Weave introduction](44-using-weave/intro_notebook.ipynb) | Trace functions and LLM calls, inspect errors, version/retrieve objects and models, evaluate on a dataset, and try JSON extraction and an emoji bot. Complete the decorator/scorer exercises. |
-| [Sweep](44-using-weave/sweep-agent.ipynb) | Define the objective and search space, register the sweep, run ten trials, then modify the search. |
+| [Weave introduction](44-using-weave/intro_notebook.ipynb) | Trace functions and LLM calls, version/retrieve objects and models, evaluate grammar correction, and run the original dinosaur and emoji examples. |
+| [Sweep](44-using-weave/sweep-agent.ipynb) | Run ten online sweep trials that minimize a synthetic score. |
 
-Each notebook is intended for its own kernel. The bundled sprite arrays contain 89,400 examples; smoke runs use only a small subset. Smoke training proves the pipeline works, **not** that the generated images or text are high quality.
+Each notebook is intended for its own kernel. The bundled sprite arrays contain 89,400 examples. The original task state, cell order, explanations, examples, and training defaults are preserved; see [the restoration record](NOTEBOOK_RESTORATION.md) for the exact historical baseline and the technical changes. Complete the original `UNCOMMENT HERE` blocks and hyperparameter tasks before comparing their logged metrics.
 
-The sampling notebook uses `32-diffusion/data/weights/checkpoint.pt` by default. Checkpoints include configuration and `format_version=2`. Retrain with the corrected training notebook: older course checkpoints used a different noise schedule and a faulty residual projection and are not accepted as compatible models.
+The sampling notebook uses `32-diffusion/data/weights/context_model.pth` by default. Checkpoints include configuration and `format_version=2`. Retrain with the corrected training notebook: older course checkpoints used a different noise schedule and a faulty residual projection and are not accepted as compatible models.
 
 ## Checks
 
@@ -79,7 +74,7 @@ uv run python scripts/check_notebooks.py
 uv run python scripts/check_notebooks.py --training
 ```
 
-The default notebook check runs eight **starter** notebooks with cloud tracking and paid API calls disabled. It does not solve student tasks: commented logging blocks and configuration blanks remain untouched. It executes diffusion training before sampling, uses isolated kernels, and leaves committed notebooks without outputs. `--training` also downloads the Hugging Face assets and runs two fine-tuning steps. The local tests separately enable the classification logging exercise in memory and verify its metrics and run finishing; they also exercise the restored creative chains and tool agents with simulated API responses.
+The default notebook check runs eight notebooks in isolated kernels with W&B offline. Cells requiring OpenAI requests, cloud publication/retrieval, or sweeps are explicitly skipped. Training limits are reduced only in temporary in-memory copies, with diffusion training executed before sampling. The student files keep the original parameter values and unanswered exercises. `--training` also downloads the Hugging Face assets and runs two fine-tuning steps. Unit tests check the original cell structure/content, temporarily complete the original logging exercise, and exercise the original manual Trace chains and tool agents with simulated API responses.
 
 For a small real OpenAI integration test:
 

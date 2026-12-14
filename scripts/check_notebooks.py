@@ -20,6 +20,7 @@ from dotenv import load_dotenv
 from jupyter_client import AsyncKernelManager
 from jupyter_client.kernelspec import KernelSpecManager
 from nbclient import NotebookClient
+from notebook_test_copy import prepare_notebook
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = [
@@ -41,7 +42,7 @@ def main():
     parser.add_argument('--live', action='store_true')
     parser.add_argument('notebooks', nargs='*', help='Optional repo-relative notebook paths')
     args = parser.parse_args()
-    os.environ.update(WANDB_MODE='offline', WANDB_API_KEY='', LAB_PROFILE='smoke',
+    os.environ.update(WANDB_MODE='offline', WANDB_API_KEY='',
                       OPENAI_AGENTS_DISABLE_TRACING='1', WANDB_MODEL_ARTIFACT='', MPLBACKEND='Agg')
     if args.live:
         load_dotenv(ROOT / '.env', override=False)
@@ -49,7 +50,9 @@ def main():
         if not os.environ['OPENAI_API_KEY']:
             parser.error('--live requires a key')
     else:
-        os.environ['OPENAI_API_KEY'] = ''
+        # SDK objects may be constructed, but tagged request cells are skipped.
+        os.environ['OPENAI_API_KEY'] = 'offline-notebook-check'
+        os.environ['OPENAI_BASE_URL'] = 'http://127.0.0.1:9/v1'
     notebooks = args.notebooks or list(LIVE if args.live else DEFAULT)
     if args.training:
         notebooks.append('33-llm/05_train_llm_starter.ipynb')
@@ -68,7 +71,8 @@ def main():
             print(f'RUN {relative}', flush=True)
             start = time.perf_counter()
             manager = AsyncKernelManager(kernel_name='lab-test', kernel_spec_manager=specs)
-            client = NotebookClient(nbformat.read(path, as_version=4), km=manager,
+            notebook, skipped = prepare_notebook(nbformat.read(path, as_version=4), relative, live=args.live)
+            client = NotebookClient(notebook, km=manager,
                                     timeout=600, resources={'metadata': {'path': str(path.parent)}})
             try:
                 with client.setup_kernel(cleanup_kc=True):
@@ -84,7 +88,7 @@ def main():
                     detail = re.sub(r'sk-[A-Za-z0-9_*.-]+', '[REDACTED]', detail)
                     print(f'{getattr(exc, "ename", "Error")}: {detail[:1500]}', flush=True)
                 return 1
-            print(f'PASS {relative} ({time.perf_counter() - start:.1f}s)', flush=True)
+            print(f'PASS {relative} ({time.perf_counter() - start:.1f}s; {skipped} live-service cells skipped)', flush=True)
     return 0
 
 

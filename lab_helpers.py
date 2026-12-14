@@ -10,6 +10,11 @@ from tenacity import retry, retry_if_exception_type, stop_after_attempt, wait_ra
 ROOT = Path(__file__).resolve().parent
 
 
+def as_wandb_image(tensor):
+    """Convert a normalized CHW image to the HWC uint8 form expected by W&B."""
+    return ((tensor.detach().cpu().clamp(-1, 1) + 1) * 127.5).permute(1, 2, 0).byte().numpy()
+
+
 def configure():
     load_dotenv(ROOT / ".env", override=False)
     os.environ.setdefault("WANDB_MODE", "online")
@@ -25,11 +30,15 @@ def project_name(name):
 
 def setup_weave(name, *, agents=False):
     """Use the dashboard by default; respect an explicit offline setting."""
-    import weave
-
     configure()
     online = os.environ["WANDB_MODE"] == "online"
-    client = weave.init(project_name(name)) if online else None
+    client = None
+    if online:
+        # Importing Weave with an active W&B run can initialize cloud tracking.
+        # Avoid that import entirely when this helper is asked to stay offline.
+        import weave
+
+        client = weave.init(project_name(name))
     if agents:
         from agents import set_trace_processors, set_tracing_disabled
 

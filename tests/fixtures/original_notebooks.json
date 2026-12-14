@@ -1,0 +1,1282 @@
+{
+  "source_repo": "fhtw-dsc-inf/wandb-lab-6",
+  "source_commit": "602b489de32c84e954dd2ed1e097259b84404a9e",
+  "notebooks": {
+    "1-basic_example/basic-example.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "9779619a667db026d4edef7972679d9d460637165145890663f360ec3a36bc14",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "435729e3ffbf3c9738d73e48b4a16a695b5e31fa33e3dc86dcbd3e1a7447b513",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "markdown",
+        "original_sha256": "c99eff15eac4c2e3ff43629d30e6368268c002b2dfca78ba69789ec17d41ae79",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-03",
+        "type": "code",
+        "original_sha256": "88b73fbc8d2c51043442967e49495d28235ae1aff4212370e049d9094a444e39",
+        "technical_reasons": [
+          "Correct the notebook path."
+        ]
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "dbe415685916281383a72f6271909a7f70d3fadec968834aa0a236da1df791d3",
+        "technical_reasons": [
+          "Replace the obsolete anonymous-login claim with the requested course access instructions."
+        ]
+      },
+      {
+        "id": "original-05",
+        "type": "code",
+        "original_sha256": "df3f45abcf2b50721cab07eb6c9e56ab0efeefac1f1f041ac2687bfa19a112c9",
+        "technical_reasons": [
+          "Use the shared environment key instead of an embedded key; respect offline mode."
+        ]
+      },
+      {
+        "id": "original-06",
+        "type": "markdown",
+        "original_sha256": "013ada3b3031668ba935f9c57c7908b111e0f4c44683e28c85df98f3d54607f5",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "b575b26819be36934699f76a8e5c8c54946d6e9b396751f02b537e31c7a10490",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-08",
+        "type": "markdown",
+        "original_sha256": "0c055d8c8a6ff09c655858134209cfa5e3f3788c5a669c21de15556519cd36f5",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "code",
+        "original_sha256": "dda36bc550d1a82234f35288dd4480c39fc770af0239b43d686cd826eedcb953",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-10",
+        "type": "code",
+        "original_sha256": "95392ad8e115eaf9b02f12ac8e080cc6049d26f0079ded39b755f8507bc25781",
+        "technical_reasons": []
+      }
+    ],
+    "31-intro/01_intro_starter.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "9779619a667db026d4edef7972679d9d460637165145890663f360ec3a36bc14",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "a830631069a1eb3d846fcb84e59d7beb328d8c0c4ce6cac57e62162bae5003e1",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory.",
+          "Resolve the course utility module when the kernel starts at the repository root."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "fe2a67477faedee79707da8976a8359d9ddb14a357f42c89b0a91a55bea027fc",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-03",
+        "type": "markdown",
+        "original_sha256": "26bc0a1a7b3d90054de8b75b78b3e885f520cfbe52962f4a5c450ec3ea762b65",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "a185527cb34989e769e39ce4d768d5196f3532a4ddcec01fe1fcb11d1161e08a",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "code",
+        "original_sha256": "59c94bd638f910401e5ddf268d1cf202a953937e03c381ebb943a0929167c3c1",
+        "technical_reasons": [
+          "Resolve the bundled dataset independently of the working directory."
+        ]
+      },
+      {
+        "id": "original-06",
+        "type": "markdown",
+        "original_sha256": "44db680f7f51b581733755810c4ab0262bc21a5a7fa21207bbcb57acbbfa8f80",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "7a21739e98c04fd2cce924b8162615f2d1d6c7efabcdf2c1b5b809270dbe718d",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-08",
+        "type": "markdown",
+        "original_sha256": "21ade38cc0ed2ba2bc4548bdbbc272bcc577b77727f0f28b4d421c929131d1f2",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "code",
+        "original_sha256": "e5c286ff0429fe691bb41d5d34e4145d4c5bcabe391ad27a8687b3119c6f2270",
+        "technical_reasons": [
+          "Use the same model initialization for hyperparameter comparisons; keep every logging exercise commented."
+        ]
+      },
+      {
+        "id": "original-10",
+        "type": "markdown",
+        "original_sha256": "ce5b55156348a7d63ea715a1c477a0a6148236598122e766e371e89305ea5adb",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-11",
+        "type": "code",
+        "original_sha256": "069143a9c7c300b7b1c44842bbbc8b890db1580367d4ae1c08e0af8559b6c6a3",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "markdown",
+        "original_sha256": "3503ab65121d1ff0558f3b7942a0ffd126ae5eed5f6e86c7c3b14aeb2f19db58",
+        "technical_reasons": [
+          "Replace the obsolete anonymous-login instructions."
+        ]
+      },
+      {
+        "id": "original-13",
+        "type": "code",
+        "original_sha256": "3e571e20fb4da6ed41fbf26fba9e0ff1f0ffb4b81df274467085e7d201fa07a8",
+        "technical_reasons": [
+          "Use the shared environment key instead of embedded or anonymous credentials."
+        ]
+      },
+      {
+        "id": "original-14",
+        "type": "markdown",
+        "original_sha256": "36cb5510471af539d333445da8e905fd5bf605e4efb576b879488eaf791fc6f3",
+        "technical_reasons": [
+          "Keep the explicitly requested current student dashboard login."
+        ]
+      },
+      {
+        "id": "original-15",
+        "type": "markdown",
+        "original_sha256": "6259b17714acb0719afd909b99a6d1f8ad9696f40917d266bbe59b9b7e835ad2",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-16",
+        "type": "code",
+        "original_sha256": "6ef358336f2f929774de3229c66f48d490a5f9af3632902b39c3aead2ab99537",
+        "technical_reasons": [
+          "Remove the unsupported anonymous setting; the environment supplies team and credentials."
+        ]
+      },
+      {
+        "id": "original-17",
+        "type": "markdown",
+        "original_sha256": "272f3660ada509c4ae5c535f977ecbb42e3f1f3e5ed0205f829ffcc6074c75fd",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-18",
+        "type": "code",
+        "original_sha256": "e1b22557f2c903c867ff5b9e8bfaca138ce9e22c61b06f52e556fa451beba4a8",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-19",
+        "type": "markdown",
+        "original_sha256": "7ff72189f7f2176d4b43e03cfde18a99ac51d3ff755b0fec28aa0927fcb488d1",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-20",
+        "type": "code",
+        "original_sha256": "9b254ed84ded038e40909e701b53579a26ac0973a291fe3e31803a621857eb16",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-21",
+        "type": "markdown",
+        "original_sha256": "82fe2341ea9793d6820b501e993f1ed8b764730e25b02f63327c7db6a7d49d7e",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-22",
+        "type": "code",
+        "original_sha256": "3f7a30c5d92794577c72ac98294ced486924a94abde552f6062b4b506d8795e1",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-23",
+        "type": "markdown",
+        "original_sha256": "1588d8e50efa4a468fc44eaca5af38b7a63222864f7617a033e5e6270303cbfc",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-24",
+        "type": "code",
+        "original_sha256": "8b636448c5d1ae342f3fa5214a3fbf393f901eeb8e006d9723367dd5324b2928",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-25",
+        "type": "markdown",
+        "original_sha256": "9f3b67dd5a0e3216528dd82e6d1f961e2391451a75d829fbd301d3467de43c58",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-26",
+        "type": "code",
+        "original_sha256": "7307dc83252fdf2f07162d7ca1d3b010fbadca528cd3b87589a09344d7857ee9",
+        "technical_reasons": []
+      }
+    ],
+    "32-diffusion/02_diffusion_training_starter.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "571011881e18ec11a2bd992817e20887953092fca607c1e71a9ce05f65a3d1a8",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "91f26b4f44146013a13a9753d126f1f38bc1c34aafc103dfdc7a047001ed684a",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory.",
+          "Resolve the corrected diffusion utilities."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "f0c5dcb6ff74127a7847d2a2bcd2e12f4635891b194b1ecc5fc5f9a018f58a9b",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-03",
+        "type": "code",
+        "original_sha256": "5e8e85373ef2f41a25411fc322688acd21d581acbbc808416ea8812964f70290",
+        "technical_reasons": [
+          "Use shared environment credentials instead of anonymous/embedded login."
+        ]
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "c12c84270953a72809968073492695a823fa693d3e62f5f325c1df92ad39bc41",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "code",
+        "original_sha256": "4d93ac6eeb37cf248147edcc460e8d4650c836691ec2a4b0ca53f12862332519",
+        "technical_reasons": [
+          "Resolve the bundled dataset path.",
+          "Save checkpoints in the course data directory."
+        ]
+      },
+      {
+        "id": "original-06",
+        "type": "markdown",
+        "original_sha256": "b99ad0c6b4f462aa0cd6700fdf3465d97a3ede29ec2a28432a3fbd82d137bf8e",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "ccb775ba9f91256f86ef6b180807f7bad9cf538faf9f569a290666efafcf1016",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-08",
+        "type": "code",
+        "original_sha256": "e280d211c4b1480b2c6140e6044c71d6010c7e9796d8e4089bdf882eb35e2cda",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "code",
+        "original_sha256": "0a7f83f17b11bbfac531fc515a4e3b423f9359bec6b9bb644f95919c83149998",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-10",
+        "type": "markdown",
+        "original_sha256": "4723154fc008dfcb4ecf8bced15efd36f9a885e12440259102b22d92af02c895",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-11",
+        "type": "markdown",
+        "original_sha256": "f950bc38901ac3950b89c9f35c432e845e83d3b37f35063d88f2a8f9fd8d3013",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "code",
+        "original_sha256": "bdda2a1a0b930de49ec7c0c68e778736c300edb8d8630e2ab1f02b74609a5802",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-13",
+        "type": "markdown",
+        "original_sha256": "d11fa5c6fd902687ce4267fe97e186311f55fdad9a7137a2d6f7a9b7830eb167",
+        "technical_reasons": [
+          "Explain why the old pretrained weights cannot be used with the repaired model."
+        ]
+      },
+      {
+        "id": "original-14",
+        "type": "code",
+        "original_sha256": "afa6d83b52c561b283c929b817061c92f7a742b1da98920af8ef788ce78eb405",
+        "technical_reasons": [
+          "Version the corrected checkpoint and store its architecture/noise settings.",
+          "Convert normalized BCHW tensors to valid display images."
+        ]
+      }
+    ],
+    "32-diffusion/03_diffusion_sampling_starter.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "188b89c9ee981149c6087acb17f64c1c77ca163b0cfbbfd28ff52e80759b77da",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "ba53cc1b3455bb26d0a26205c32be213cd0ea5362c98e656856746963d7b3484",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory.",
+          "Resolve the corrected diffusion utilities."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "4bc7c7c127241854ab84e44d31eaaffe124ecdd4e6ad2ef1c7d72f2d5ae90623",
+        "technical_reasons": [
+          "Use the shared environment credentials."
+        ]
+      },
+      {
+        "id": "original-03",
+        "type": "markdown",
+        "original_sha256": "0f47ab65e5f43da6b1ad967b132586688260e3cd262082e97817dbf48f2af32c",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-04",
+        "type": "code",
+        "original_sha256": "82ef89e308afa62eb1077b4cdf0a4a8300b2310188694429ebf0bba8a320e9fd",
+        "technical_reasons": [
+          "Replace the inaccessible/incompatible historical artifact with an explicitly configured artifact or the preceding training checkpoint."
+        ]
+      },
+      {
+        "id": "original-05",
+        "type": "markdown",
+        "original_sha256": "cbb9a21c1b2dcc078308bb666d6ff56afd57991b77df96e6fb42dffdf05eb383",
+        "technical_reasons": [
+          "Document the required checkpoint compatibility and local fallback."
+        ]
+      },
+      {
+        "id": "original-06",
+        "type": "code",
+        "original_sha256": "77db47efb92546a28d1d7b2212d313a54946aadad267a808e5452024a1bd6aa2",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "70eb648d282c28c432d37585feb11fa3bb7634238e3b403746f69a57f7d5a52c",
+        "technical_reasons": [
+          "Load the versioned repaired checkpoint and reconstruct its actual architecture/noise schedule."
+        ]
+      },
+      {
+        "id": "original-08",
+        "type": "code",
+        "original_sha256": "a90037e6054cb0fe1932ee3345cd87734470e109915dae2a33c91ffda5bb13c2",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "markdown",
+        "original_sha256": "21d45b56048c67d1594553e8b9df427e907cef41e73e706d9a4affc51af88e9b",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-10",
+        "type": "markdown",
+        "original_sha256": "96208bd38fa2bbb957b4f9217ce82452ea2d6b28adbc58be6ceb9c3d7ed1537f",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-11",
+        "type": "code",
+        "original_sha256": "0ab1819711c5715414c087836cfcd31abc563d9c5a5bfa9bd2611f65ee5e0cbd",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "markdown",
+        "original_sha256": "5b7a1aaab3c3be64bd0cb8be62eda3e1f044c0bbbec4a655e4eb388408ccd710",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-13",
+        "type": "code",
+        "original_sha256": "bdda2a1a0b930de49ec7c0c68e778736c300edb8d8630e2ab1f02b74609a5802",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-14",
+        "type": "markdown",
+        "original_sha256": "18cf4bbc80e6bc35247872f432777b4c8945e7cac1bc215ba511b3655ec5ba96",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-15",
+        "type": "code",
+        "original_sha256": "cf1fc4e5294cc4df2585c223d493d9435faa3c138e6a12284e8e38892a047c3f",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-16",
+        "type": "markdown",
+        "original_sha256": "bdd6c6509457c6ab5a6a2c05f997741d3da676007aa82be46050d251438a864d",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-17",
+        "type": "code",
+        "original_sha256": "2504cfef0f532b27e1a917767eaa6000ed95f0ea551edf01cf1c23cf011d8136",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-18",
+        "type": "markdown",
+        "original_sha256": "75bfe129de2a2ac010fc46f4ea1b80c1ff8adf7e433987f1b6c3d67328efa906",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-19",
+        "type": "code",
+        "original_sha256": "aa8a8a151c3529d88110530f7fcc7b089d1de74f2e6e42ba80ec0ff8dcf3545f",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-20",
+        "type": "markdown",
+        "original_sha256": "436961738dbc98ddf3424da9d00ed1999598ef64a29d4d86abf7b130b7b59eba",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-21",
+        "type": "code",
+        "original_sha256": "7d48b7290c6bd4f58406db0430deec7292fbe06a11083993ed35850ef8f943c4",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-22",
+        "type": "markdown",
+        "original_sha256": "30580a136d9dde287d9699ff46f547ae32b9b35cf15772931b4cf47c7a1ba79f",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-23",
+        "type": "code",
+        "original_sha256": "1b4296dc91bc6617cf297d3961b4c45dcaa777d91507b74b1287d04a5d4878f2",
+        "technical_reasons": [
+          "Convert normalized CHW tensors to valid display images.",
+          "Convert normalized CHW tensors to valid display images.",
+          "Convert normalized CHW tensors to valid display images."
+        ]
+      },
+      {
+        "id": "original-24",
+        "type": "markdown",
+        "original_sha256": "e977089713f83b9e3ade2fcfa78f96f8794f2af030911722f8664328693457e6",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-25",
+        "type": "code",
+        "original_sha256": "7a2100f0bdee1ebd214955ec56bc21db04f8df164e0ea98214e7ebb38696e497",
+        "technical_reasons": [
+          "Avoid accidentally reusing the still-active model-loading run."
+        ]
+      }
+    ],
+    "33-llm/03-openai-agents-wandb.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "55a3356949bde69608e996cd04e6c5b3d452e0e2a2affc053069fd3b6d2c7e63",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "756396a79b21f5cd0464222b08f5759964cc349de91f880153b420d641ca2d2b",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory.",
+          "Correct the notebook path."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "5e967505e0f329ccaae253ef6c0f005bda2764fc0bc675f8d94e6df3fc5b4452",
+        "technical_reasons": [
+          "Load the course environment while preserving explicit environment overrides."
+        ]
+      },
+      {
+        "id": "original-03",
+        "type": "code",
+        "original_sha256": "bc34da385f641bcfb07ab17a9234074d64ee1bd5d67815ff310edc6216457149",
+        "technical_reasons": [
+          "Use shared credentials and a bounded OpenAI client; retries are applied to awaited calls."
+        ]
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "5ccf4c0f42b33fe7232fe97f5b49c0c640a8763d86397371771af396bc065406",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "code",
+        "original_sha256": "521136a2948afb3cdbce649693edc87d40e8ed42e96fd29bb72dbb3229b2ee53",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-06",
+        "type": "code",
+        "original_sha256": "2068ff51dd3b376c2588d6e1fe08b462dc31b3f6c9ebe7b1d76b8887416f48c9",
+        "technical_reasons": [
+          "Import settings needed to apply the temperature already recorded by the original chain.",
+          "Use the configured course model while retaining the original default."
+        ]
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "e77f12fc435899395ca834d9f45e57871cd2de45c83a83b2293d2aa7be59576a",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-08",
+        "type": "code",
+        "original_sha256": "02c18506200f6880cb7be22e0794899e11c80fd6232dd23db69930e2e9cad6d8",
+        "technical_reasons": [
+          "Initialize Weave before installing its tracing processor, and respect offline mode."
+        ]
+      },
+      {
+        "id": "original-09",
+        "type": "code",
+        "original_sha256": "cd481846091a957678e0e299d74245bb6a7ae1a22117cdf6a0b9f8606cf8f877",
+        "technical_reasons": [
+          "Fix the ineffective retry around an async generator while retaining n=5, six attempts, and the original exponential-backoff settings."
+        ]
+      },
+      {
+        "id": "original-10",
+        "type": "code",
+        "original_sha256": "fe3921d92506b6a260b89a31f80f01235158289bb6db7c75b1a126088951cdf0",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-11",
+        "type": "code",
+        "original_sha256": "e15e8ad29a7ee98f767d74cb92212b64dda03bfc0ab775edd5dfd3e424bff47d",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "markdown",
+        "original_sha256": "f0ee056fa9a06b4bdf4dde9f6c39e2357ea3e700a00763d28e9616d84e5de42e",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-13",
+        "type": "markdown",
+        "original_sha256": "1395ce2ac8e74815d9d85748259e20df8bd0278eac9f9a28d4cb3c6a67cd2035",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-14",
+        "type": "code",
+        "original_sha256": "5dc9d374e1fd3800a9e40db304a82828b7e2c4b42e6950e33cc1c64b11b8bc0a",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-15",
+        "type": "code",
+        "original_sha256": "95fffe3ac3b8f6e9fe9719e27c6c3aec71710016bbc67910fe0fb2c284fc03bb",
+        "technical_reasons": [
+          "Use the same configured model in the chain."
+        ]
+      },
+      {
+        "id": "original-16",
+        "type": "code",
+        "original_sha256": "d699916f2c53612a9fec6f3724a6045dc3708f121682eda1773ef3392d5eeb28",
+        "technical_reasons": [
+          "Apply the temperature that the original trace records."
+        ]
+      },
+      {
+        "id": "original-17",
+        "type": "markdown",
+        "original_sha256": "e0dd996ddb37b427bc3be2bb39470f693c9d761c51f0eea5d89be910a0e7bf07",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-18",
+        "type": "code",
+        "original_sha256": "f8d96a7f4344f0bb81615805f909360c893168e7226c67dc7f2be755b03b5ace",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-19",
+        "type": "markdown",
+        "original_sha256": "bf3a95dacfab12e71868e936c625230fb5ebe8053f14028df99293e1562919dc",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-20",
+        "type": "code",
+        "original_sha256": "853b50659cbb7f571424c143cc19ddb631e63ec25dffad167c195f35c3416766",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-21",
+        "type": "code",
+        "original_sha256": "ecc2393d1721144b224a8e4846c3e091beed405314a56a4a79d5a1f88e24ce97",
+        "technical_reasons": [
+          "Initialize Weave before installing its tracing processor, and respect offline mode."
+        ]
+      },
+      {
+        "id": "original-22",
+        "type": "code",
+        "original_sha256": "75ac3a96aa1ef047564a2f8a408190d8b96de3a32603ad69940147e3e6a23d3d",
+        "technical_reasons": []
+      }
+    ],
+    "33-llm/04-llm-eval-tracking.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "1aea0445e904a0d937970dca7da5a8d53328509e17ea9ae5a02ff4d0ae85b58c",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "34f1087e65e990990343654c991e6c539452133baeacf64121c31f62dd3da379",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory.",
+          "Load the shared root environment without replacing explicit overrides."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "fbbed81ebacd3116752b524eb4c8345ea3e87ad8d385d5c9b4a8c3193d85b668",
+        "technical_reasons": [
+          "Use the configured model with the original default.",
+          "Bound request duration and avoid stacking SDK retries with the existing retry decorator."
+        ]
+      },
+      {
+        "id": "original-03",
+        "type": "code",
+        "original_sha256": "06e74ebab8391de429ba358720884d7b5b568b28bc708fa27d813dd828fae3a5",
+        "technical_reasons": [
+          "Use shared credentials and the actual notebook path instead of embedded/anonymous login."
+        ]
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "5ccf4c0f42b33fe7232fe97f5b49c0c640a8763d86397371771af396bc065406",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "code",
+        "original_sha256": "3605463309adb8ad14002b4184255349883c54033aa47aa26e833cbb1e466166",
+        "technical_reasons": [
+          "Use the configured course model consistently."
+        ]
+      },
+      {
+        "id": "original-06",
+        "type": "code",
+        "original_sha256": "8a4beecac27456379ae19139a524866cac496336339faca4d23b928d7e1abded",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "521136a2948afb3cdbce649693edc87d40e8ed42e96fd29bb72dbb3229b2ee53",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-08",
+        "type": "code",
+        "original_sha256": "4f1ffc7cb946a99b0fc7cb3a190640581f52bbaa7753f9eecfe99422a959cf80",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "markdown",
+        "original_sha256": "f0ee056fa9a06b4bdf4dde9f6c39e2357ea3e700a00763d28e9616d84e5de42e",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-10",
+        "type": "markdown",
+        "original_sha256": "1395ce2ac8e74815d9d85748259e20df8bd0278eac9f9a28d4cb3c6a67cd2035",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-11",
+        "type": "code",
+        "original_sha256": "5dc9d374e1fd3800a9e40db304a82828b7e2c4b42e6950e33cc1c64b11b8bc0a",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "code",
+        "original_sha256": "95fffe3ac3b8f6e9fe9719e27c6c3aec71710016bbc67910fe0fb2c284fc03bb",
+        "technical_reasons": [
+          "Use the configured course model consistently."
+        ]
+      },
+      {
+        "id": "original-13",
+        "type": "code",
+        "original_sha256": "46bc9bab465506c6857a4207dbc8e1842f42a0fd0671e9264b3e3cded03b5507",
+        "technical_reasons": [
+          "Use the supported completion-token parameter.",
+          "Serialize token usage into the manually assembled trace metadata."
+        ]
+      },
+      {
+        "id": "original-14",
+        "type": "markdown",
+        "original_sha256": "e0dd996ddb37b427bc3be2bb39470f693c9d761c51f0eea5d89be910a0e7bf07",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-15",
+        "type": "code",
+        "original_sha256": "3266a78caed7eb7cc971998c53a37d8c9bee5b3562e05c7b8c413512294b97c5",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-16",
+        "type": "markdown",
+        "original_sha256": "33391374107d6e579b440f29e9b90c62c1cfd9bd48031db02d711780f69e8d39",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-17",
+        "type": "code",
+        "original_sha256": "b8480d4664fcd0b4049972547bb4cca95a73d7cca1e9c3442e5fad635f4b5a89",
+        "technical_reasons": [
+          "Use the current BaseTool import path."
+        ]
+      },
+      {
+        "id": "original-18",
+        "type": "code",
+        "original_sha256": "aa5fca7ca49b89bf2918de74844f1465cac0ed4ad90b86af01d9c1ef3b2a4833",
+        "technical_reasons": [
+          "Use the configured model and bounded requests."
+        ]
+      },
+      {
+        "id": "original-19",
+        "type": "code",
+        "original_sha256": "8bb056fea7ef46e82f1ef05b56a91c94ed636278c80217cffcc738849d83d11e",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-20",
+        "type": "code",
+        "original_sha256": "8e0534fa6b0760f6be8f1262a9bd7ff47487947cbc93ffc7692997231f4c7bdd",
+        "technical_reasons": [
+          "Initialize current Weave tracing instead of an obsolete environment switch."
+        ]
+      },
+      {
+        "id": "original-21",
+        "type": "code",
+        "original_sha256": "a7d571940847419a8d88a34fde47606d8ef34df7257728dc2e5bb84fe4074eb6",
+        "technical_reasons": [
+          "Provide role/content tuples for the second and third LangChain invocations."
+        ]
+      }
+    ],
+    "33-llm/05_train_llm_starter.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "09f27d7055427a462b068748d7aff6539e8aab30931d88938c1324bd5e120317",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "code",
+        "original_sha256": "9672c4c44cd00e05ef3849ba4583a1429616032200715214815e74a916bfd8c9",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory."
+        ]
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "6db7edda499d95c467e9fc6234a973e6f819426daef7f71fffbd17a31799945c",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-03",
+        "type": "code",
+        "original_sha256": "5e8e85373ef2f41a25411fc322688acd21d581acbbc808416ea8812964f70290",
+        "technical_reasons": [
+          "Use shared credentials instead of anonymous/embedded login."
+        ]
+      },
+      {
+        "id": "original-04",
+        "type": "code",
+        "original_sha256": "2921eefbfbd738d1990c90a40bed2231066cb7de0a0cfffe4c1e19cf60908493",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "markdown",
+        "original_sha256": "8e8ea2369b6d0f4a409bb636a7ee2be2d3ab8b4e950ab2e3de2ebf80d8785918",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-06",
+        "type": "markdown",
+        "original_sha256": "d7e5dcb7c8ec3cf572f95d0f2c3cd05aff318912112172f9715394e2a8e7df5d",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "abf6f251abfce47a8880fb3d88f02bfe083106e39e230338f5b026704f88c66c",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-08",
+        "type": "code",
+        "original_sha256": "b815beecf3bbe681c16817ae9b19cd01ed031ed1d763e6007a7ec974e204a588",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "code",
+        "original_sha256": "fb844f9eb3e1fc308b7efb2347419cba5a93a45ff615507f761cba2a8675a853",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-10",
+        "type": "code",
+        "original_sha256": "f101766b4aaa24203dd7c689cedc70a7555b0f17f85469b27e5c9d316b53a89f",
+        "technical_reasons": [
+          "Terminate training targets with a real EOS token.",
+          "Mask padding labels without masking genuine EOS tokens."
+        ]
+      },
+      {
+        "id": "original-11",
+        "type": "code",
+        "original_sha256": "8292ff833da526eda358d888f397236e1ec0dc9dd7a0aa9ea210737d29b3022e",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "markdown",
+        "original_sha256": "26d3d556eba2e1b5d52105022d3f83d7e6940007872b6f9adf7ce1fcae2799a3",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-13",
+        "type": "code",
+        "original_sha256": "6ddde24e17cfea5fb3182fd9e47cc2c101f3b1aadf223db0c3dfcaaa15de86bb",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-14",
+        "type": "code",
+        "original_sha256": "7a17b2b1cd8874343cffd067428978f0249915c32eae18bcf75f77b553d49c2d",
+        "technical_reasons": [
+          "Remove unsupported anonymous mode."
+        ]
+      },
+      {
+        "id": "original-15",
+        "type": "code",
+        "original_sha256": "a6199cdbdc6ae45551664b70ee1dc615e0b05589d4f857ad73630e36118ac4db",
+        "technical_reasons": [
+          "Use the current Transformers argument name.",
+          "Use the current argument while preserving the original CPU setting."
+        ]
+      },
+      {
+        "id": "original-16",
+        "type": "code",
+        "original_sha256": "3544effaf3c17b25d4219e798a989dfd37048925cba451e8aa1114cc7790f271",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-17",
+        "type": "code",
+        "original_sha256": "c7f2e08b7c8e8610d8d8233943bbfb6efe36f67cb0de20c5080a5b9c670acd47",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-18",
+        "type": "code",
+        "original_sha256": "5bd957581b5d377bec639c05de8e59001abb1d430630a198a667f1dc7787f35f",
+        "technical_reasons": [
+          "Supply the configured padding token for generation."
+        ]
+      },
+      {
+        "id": "original-19",
+        "type": "code",
+        "original_sha256": "95392ad8e115eaf9b02f12ac8e080cc6049d26f0079ded39b755f8507bc25781",
+        "technical_reasons": []
+      }
+    ],
+    "44-using-weave/intro_notebook.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "05c5324db26c7786341eb10ba8bbfa97179e4dd72e69868f66933dd8e397460f",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "markdown",
+        "original_sha256": "346583240a773b5fec0b329a093b98a5a3227c5af35a35f1a2cebdc2c658fd42",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-02",
+        "type": "markdown",
+        "original_sha256": "5c7112429eb9d5b0de0ff494350bff225d951b55e030737b65dec86f711dc551",
+        "technical_reasons": [
+          "Replace obsolete installation/secrets-panel instructions with the explicitly requested course configuration."
+        ]
+      },
+      {
+        "id": "original-03",
+        "type": "code",
+        "original_sha256": "0756191789872daed051de4ff58b6d62dfe3b89ddf202b71becf13bacc3090de",
+        "technical_reasons": [
+          "Remove the missing set_env import and embedded API key; load the course configuration."
+        ]
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "0d2848b19e69165b744c18fc230a79db264afee54db73d754a0b55eb5d4a3be4",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "markdown",
+        "original_sha256": "ec1d6834210f9f64d9a82748fd6ecd0ea344fe2d340bc46bcf6962601887b243",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-06",
+        "type": "markdown",
+        "original_sha256": "ea5cbf7fefb0be49da8911d0f812650e7d3520e1adea288fc7e7b80e24cde53f",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "cf9d522d80b4cfcd8219787d6d703674c5aa98f30c99d7eaaec21a8750c066b7",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-08",
+        "type": "markdown",
+        "original_sha256": "dae4e7832e737b7bf0c019c4e31fdbd85b24a866b9cb0e83b39a0c162700803c",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-09",
+        "type": "markdown",
+        "original_sha256": "12eec9c06105a84bd2a49e01d2f67834773dd0448a73f3ae162d935f4eb54fd7",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-10",
+        "type": "code",
+        "original_sha256": "afb726efb8b96032896a57c5e5e76d71730c8da23d51e8d99043a3357800a524",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-11",
+        "type": "markdown",
+        "original_sha256": "5298573023732dfb7a659d61b170337c338fac25589bdfed95b69a8199706b4d",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-12",
+        "type": "markdown",
+        "original_sha256": "c295b016a023e7a626cb112a101a2f73f210c890ac981193945b1d2b5427740d",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-13",
+        "type": "code",
+        "original_sha256": "053e208cb50f3697134198a89970bc099b03cb18b2de8bf5323ae3fba112f3af",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-14",
+        "type": "markdown",
+        "original_sha256": "ed663288807b221cd1a95815b20cc91bf05e6257e88e4069811dbe7be27b2865",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-15",
+        "type": "code",
+        "original_sha256": "1da037fa633fa8af194c4d9e4d3e62018b47bf27604d77209d009b2f792163c9",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-16",
+        "type": "markdown",
+        "original_sha256": "b02de2136e12805259654fca860ea58bc19518d3d9c00d1991ccebd0c23b194b",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-17",
+        "type": "markdown",
+        "original_sha256": "9bf5d42ea150402dc894374be1519c0f6d4c6964868c41c96aee0643890ac8d9",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-18",
+        "type": "code",
+        "original_sha256": "6c0346779684468535c18418e274634fe926b3d77333d86bac506dd9be64c656",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-19",
+        "type": "markdown",
+        "original_sha256": "c03b70781406a21d755d111b642429f2ac2be502c783d38dee2ee36dc8f81c91",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-20",
+        "type": "markdown",
+        "original_sha256": "88fb785ae338e1618f701bd106f4c2cfd9edcd570e9014d7795b1f9b8d7036a9",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-21",
+        "type": "code",
+        "original_sha256": "25c75c540a03cd00385e9945afa322a9b68472691dfa7d32950dde464d2fa046",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-22",
+        "type": "markdown",
+        "original_sha256": "17a0e6e010355b5c5340a580be532ecd7d010058b6194ec312dd18f1fccb54f3",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-23",
+        "type": "code",
+        "original_sha256": "e9e6833a30e85985e441d48a1aea08b75e109f5997daab8fd6e5568ad423c4eb",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-24",
+        "type": "markdown",
+        "original_sha256": "7806dd3def2ec1a308dbb6cedf72e4bfb3876aa270d4b7756a1a4a42049587e2",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-25",
+        "type": "markdown",
+        "original_sha256": "23b9b0d180624013a260929f8a083fe41485ff658e2be57c76fc6343f6ae87e1",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-26",
+        "type": "markdown",
+        "original_sha256": "c23c506d34740ef5df044521d3b182fdc1de2b8a371e7e63e21c390e62968cbf",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-27",
+        "type": "code",
+        "original_sha256": "edcd541861305bb23d19741c4b30a2a60956c29b94369c129718c06c3f3c40b4",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-28",
+        "type": "markdown",
+        "original_sha256": "8da52aa542dde7a93ba121af41e58b0332bc1e640e674a5a341e4fd54ecb3331",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-29",
+        "type": "code",
+        "original_sha256": "80eed46cb5de07ced261b1b8521e8ca10b37eb0ba895a85b3c415291d1b53a81",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-30",
+        "type": "markdown",
+        "original_sha256": "f684c2ccfff53983027afa598de41d649208bd0b9e576af486a2eeae21d18205",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-31",
+        "type": "code",
+        "original_sha256": "8ade2d74255b20c2df914414d77f718a31586574fa4010c15a64949b6536f667",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests.",
+          "Use the current scorer output parameter and the actual model return type.",
+          "Match the corrected scorer parameter."
+        ]
+      },
+      {
+        "id": "original-32",
+        "type": "code",
+        "original_sha256": "4c0f846713fff96d87fd448695b382f6e9318e29e77269db6f72f17c1342e57a",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      },
+      {
+        "id": "original-33",
+        "type": "code",
+        "original_sha256": "e86b55f99d9a71ac295a8223b52bbbf3a7143db23970f4c571402525e733bf96",
+        "technical_reasons": [
+          "Use configured team/model, supported request parameters, and bounded OpenAI requests."
+        ]
+      }
+    ],
+    "44-using-weave/sweep-agent.ipynb": [
+      {
+        "id": "original-00",
+        "type": "markdown",
+        "original_sha256": "f24aacaf8f1fe7a56558f69cf36c52d1e420b686f665fe843d5dcefb6ece29e4",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-01",
+        "type": "markdown",
+        "original_sha256": "851c458a423d99188509f54c8753ad82e67d77435ff4d36203cb97ca3d0f89f8",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-02",
+        "type": "code",
+        "original_sha256": "ab315f7a699a7e4e915de015ee03b3b576dfad626f89007e6f38390fad3bf39d",
+        "technical_reasons": [
+          "Load the shared course configuration independently of the notebook working directory.",
+          "Use the configured key and avoid login prompts in offline checks.",
+          "Close each sweep trial before requesting the next configuration."
+        ]
+      },
+      {
+        "id": "original-03",
+        "type": "markdown",
+        "original_sha256": "f751f9d066fe8ee458e5fb73df302c3d3fcf1d43bc0d6e8e81c6b03a9830bb5a",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-04",
+        "type": "markdown",
+        "original_sha256": "a5e7a2bed5e1b7ef9d2ba4a910add177cc0dfe237f9920774158a1a7dce5d76c",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-05",
+        "type": "code",
+        "original_sha256": "6840036246ee7ae9d5459c31fb90e46fc4a4a5db8917e0a21d05fd4bb51fcb07",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-06",
+        "type": "code",
+        "original_sha256": "21ea00fed7c36724497672db84e6db03a1b9d3ad6c98037affc6ca3521ec5805",
+        "technical_reasons": []
+      },
+      {
+        "id": "original-07",
+        "type": "code",
+        "original_sha256": "567f5f95a67b529c9bf81cbabc2d6f35afc00510a913c87673ed63b6daa8b01c",
+        "technical_reasons": []
+      }
+    ]
+  }
+}

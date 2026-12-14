@@ -1,12 +1,11 @@
-# Teaching notebooks
+# Original teaching notebooks
 
-This repository contains student exercises, not a collection of completed demos.
+The user requires the original task state from fhtw-dsc-inf/wandb-lab-6 at commit 602b489, with necessary technical fixes only.
 
-- Preserve the original teaching sequence, explanations, examples, and student tasks when fixing dependencies or APIs. Split setup, inspection, modification, execution, and comparison into understandable notebook steps.
-- Keep `UNCOMMENT HERE`, TODOs, commented code scaffolds, and deliberate blanks for students. Do not silently solve them, replace them with a vague instruction, or remove them to make a notebook execute without intervention.
-- In new notebooks, distinguish worked examples from clearly stated student exercises. Include the code scaffolding and comparison/inspection questions students need to do the work.
-- Keep technical corrections (reproducible splits, valid diffusion schedules/checkpoints, correct loss masking, supported APIs, and bounded retries). Adapt the exercise around a correction instead of deleting the exercise.
-- Keep shared course configuration in `.env` and `lab_helpers.configure()`. Do not reintroduce obsolete anonymous login calls or embed API keys in notebook code. Preserve the course dashboard sign-in instructions unless asked to change them.
-- Keep notebooks in English, with empty outputs and execution counts. Use stable cell IDs for tests instead of positional indices.
-- Test starter notebooks as starter notebooks. Test completed exercises in temporary/in-memory copies; never save completed answers back into the student notebook just to pass a check.
-- Run appropriate local tests and notebook checks. Do not add CI workflows unless explicitly requested.
+- Preserve the original cell count, order, Markdown, examples, tasks, commented scaffolds, and default parameter values. Do not add exercises, paraphrase explanations, combine cells, modernize a working teaching API, or simplify the default workloads.
+- Keep the existing UNCOMMENT HERE blocks, learning-rate task, run-name placeholder, and both hyperparameter skeletons exactly as originally written. Never save completed answers in student notebooks.
+- Keep proven technical fixes: working paths/dependencies, current authentication, valid noise schedules/checkpoints, correct loss masking, and supported API arguments. Document each necessary source change in tests/fixtures/original_notebooks.json and NOTEBOOK_RESTORATION.md.
+- Preserve the requested shared course credentials/team and browser login instructions. Do not reintroduce embedded API keys or obsolete anonymous login settings.
+- Use temporary in-memory copies for reduced test workloads and completed exercises. The test runner must not change the originals to make a smoke check pass.
+- Preserve original cell IDs as original-NN for stable testing. Keep outputs and execution counts empty.
+- No CI workflows unless explicitly requested. Run appropriate local tests and notebook checks before pushing.

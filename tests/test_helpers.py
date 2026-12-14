@@ -1,4 +1,5 @@
 from unittest.mock import AsyncMock
+import builtins
 
 import httpx
 import pytest
@@ -6,6 +7,18 @@ from openai import APIConnectionError, AuthenticationError
 from tenacity import wait_none
 
 from lab_helpers import causal_labels, run_agent_with_retry, setup_weave
+
+
+def test_offline_setup_does_not_import_weave(monkeypatch):
+    monkeypatch.setenv('WANDB_MODE', 'offline')
+    original_import = builtins.__import__
+
+    def guarded_import(name, *args, **kwargs):
+        assert name != 'weave', 'Weave import can initialize cloud tracking for an active run'
+        return original_import(name, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, '__import__', guarded_import)
+    assert setup_weave('test') is None
 
 
 def test_padding_mask_preserves_real_eos():
