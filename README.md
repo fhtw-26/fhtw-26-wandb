@@ -36,11 +36,10 @@ For personal credentials, set `WANDB_API_KEY` and `WANDB_ENTITY` in your environ
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `WANDB_MODE` | `online` | Upload runs to the dashboard and enable Weave tracing. Set `offline` to save runs locally. |
-| `WANDB_API_KEY` | course `.env` | Shared course W&B credential; override in the environment to use your own. |
+| `WANDB_API_KEY` | course `.env` | Shared course W&B credential for the current team; override in the environment to use your own. |
 | `WANDB_ENTITY` | `fh-technikum-wien` | Course team for experiment tracking, sweeps, and Weave. Override to use another namespace you can access. |
 | `OPENAI_API_KEY` | course `.env` | Shared course OpenAI credential. Live LLM cells use it unless overridden or explicitly disabled. |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Model available to your OpenAI project; examples use its tool-calling and sampling options. |
-| `WANDB_MODEL_ARTIFACT` | empty | Optional accessible model artifact, e.g. `fh-technikum-wien/fhtw_dsc_sprite_diffusion/<run-id>_context_model:v0`. |
 
 **W&B offline mode does not disable OpenAI calls.** If `OPENAI_API_KEY` is set, the LLM examples make real requests and may incur charges. Weave cloud traces are disabled in offline mode; this is not a local Weave trace store. In online mode, the Agents example routes its traces to Weave and replaces the default OpenAI trace exporter.
 
@@ -55,7 +54,7 @@ Online tracking needs access to the chosen entity and projects. Prompts, outputs
 | [Basic example](1-basic_example/basic-example.ipynb) | Log simulated loss and accuracy with a run configuration. |
 | [Sprite classification](31-intro/01_intro_starter.ipynb) | Compare configurations on the same reproducible training/validation split. |
 | [Diffusion training](32-diffusion/02_diffusion_training_starter.ipynb) | Train a small conditional U-Net, log generated images, and save a versioned checkpoint. |
-| [Diffusion sampling](32-diffusion/03_diffusion_sampling_starter.ipynb) | Load that checkpoint and compare DDPM with fewer-step DDIM sampling. **Run training first.** |
+| [Diffusion sampling](32-diffusion/03_diffusion_sampling_starter.ipynb) | Download the pretrained W&B Artifact and compare DDPM with fewer-step DDIM sampling. No preceding local training is required. |
 | [OpenAI Agents](33-llm/03-openai-agents-wandb.ipynb) | Collect generations in Tables, build the original manual Trace tree, then inspect an agent with tools. |
 | [LLM evaluation and LangChain](33-llm/04-llm-eval-tracking.ipynb) | Collect generations, build the original manual Trace chain, and use the LangChain tools. |
 | [Small LLM fine-tuning](33-llm/05_train_llm_starter.ipynb) | Fine-tune TinyStories-33M with correctly masked padding labels. Downloads a public Hugging Face model and dataset; no OpenAI key needed. |
@@ -64,7 +63,7 @@ Online tracking needs access to the chosen entity and projects. Prompts, outputs
 
 Each notebook is intended for its own kernel. The bundled sprite arrays contain 89,400 examples. The original task state, cell order, explanations, examples, and training defaults are preserved; see [the restoration record](NOTEBOOK_RESTORATION.md) for the exact historical baseline and the technical changes. Complete the original `UNCOMMENT HERE` blocks and hyperparameter tasks before comparing their logged metrics.
 
-The sampling notebook uses `32-diffusion/data/weights/context_model.pth` by default. Checkpoints include configuration and `format_version=2`. Retrain with the corrected training notebook: older course checkpoints used a different noise schedule and a faulty residual projection and are not accepted as compatible models.
+The sampling notebook downloads `fh-technikum-wien/sdc-diffusion-model/SDC-SpriteGen:latest`, a byte-identical copy of the original pretrained course model in the current team. Its `MODEL_ARTIFACT` variable selects the Artifact. The loader accepts the original plain `state_dict` and newer checkpoints containing `format_version=2`, configuration, and weights. It has no local fallback and does not require students to train first. The existing course `WANDB_API_KEY` provides access to both this Artifact and run uploads in `fh-technikum-wien`. No access to the old organization or separate Artifact key is needed.
 
 ## Checks
 
@@ -74,7 +73,7 @@ uv run python scripts/check_notebooks.py
 uv run python scripts/check_notebooks.py --training
 ```
 
-The default notebook check runs eight notebooks in isolated kernels with W&B offline. Cells requiring OpenAI requests, cloud publication/retrieval, or sweeps are explicitly skipped. Training limits are reduced only in temporary in-memory copies, with diffusion training executed before sampling. The student files keep the original parameter values and unanswered exercises. `--training` also downloads the Hugging Face assets and runs two fine-tuning steps. Unit tests check the original cell structure/content, temporarily complete the original logging exercise, and exercise the original manual Trace chains and tool agents with simulated API responses.
+The default notebook check runs eight notebooks in isolated kernels with W&B offline. Cells requiring OpenAI requests, cloud publication/retrieval, or sweeps are explicitly skipped. Training limits are reduced only in temporary in-memory copies, with a temporary local checkpoint used only as an Artifact-download substitute in offline tests. The student files keep the original parameter values and unanswered exercises. `--training` also downloads the Hugging Face assets and runs two fine-tuning steps. Unit tests check the original cell structure/content, temporarily complete the original logging exercise, and exercise the original manual Trace chains and tool agents with simulated API responses.
 
 For a small real OpenAI integration test:
 

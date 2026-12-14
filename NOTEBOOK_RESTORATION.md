@@ -36,16 +36,14 @@ Cell numbers below are zero-based, matching the original notebook JSON. All cell
 - Cell 1: Load the shared course configuration independently of the notebook working directory. Resolve the corrected diffusion utilities.
 - Cell 3: Use shared environment credentials instead of anonymous/embedded login.
 - Cell 5: Resolve the bundled dataset path. Save checkpoints in the course data directory.
-- Cell 13: Explain why the old pretrained weights cannot be used with the repaired model.
 - Cell 14: Version the corrected checkpoint and store its architecture/noise settings. Convert normalized BCHW tensors to valid display images.
 
 ### `32-diffusion/03_diffusion_sampling_starter.ipynb`
 
+- Cell 4: Use the byte-identical original pretrained model uploaded to `fh-technikum-wien`, as explicitly requested. The course key can access this Artifact.
 - Cell 1: Load the shared course configuration independently of the notebook working directory. Resolve the corrected diffusion utilities.
 - Cell 2: Use the shared environment credentials.
-- Cell 4: Replace the inaccessible/incompatible historical artifact with an explicitly configured artifact or the preceding training checkpoint.
-- Cell 5: Document the required checkpoint compatibility and local fallback.
-- Cell 7: Load the versioned repaired checkpoint and reconstruct its actual architecture/noise schedule.
+- Cell 7: Download the configured Artifact using the course key and accept both its plain state_dict and newer versioned checkpoints. Use weights_only=True. No local fallback or mandatory retraining.
 - Cell 23: Convert normalized CHW tensors to valid display images.
 - Cell 25: Avoid accidentally reusing the still-active model-loading run.
 
@@ -102,3 +100,9 @@ Cell numbers below are zero-based, matching the original notebook JSON. All cell
 ### `44-using-weave/sweep-agent.ipynb`
 
 - Cell 2: Load the shared course configuration independently of the notebook working directory. Use the configured key and avoid login prompts in offline checks. Close each sweep trial before requesting the next configuration.
+
+## Pretrained model transfer
+
+The original `context_model.pth` was copied without retraining or modifying its weights to `fh-technikum-wien/sdc-diffusion-model/SDC-SpriteGen:v0` (alias `latest`). A download using the shared course key was verified against the source SHA-256: `375de9db15d6667449772856c58668e7034ce07b1121c060545c7fc785906544`. Students can open the sampling notebook and download this model directly; the historical source organization is no longer needed.
+
+Live validation loaded this Artifact through the notebook loader using the shared course key and sampled one image per class with DDPM (500 steps) and DDIM (25 steps). Results: [sampling check](https://forge.coreweave.com/wandb/fh-technikum-wien/sdc-diffusion-model/runs/x64axf3e).

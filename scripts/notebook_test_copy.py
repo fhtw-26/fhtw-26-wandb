@@ -28,6 +28,10 @@ def prepare_notebook(notebook, relative, *, live=False):
         replace(4, 'num_samples = 30', 'num_samples = 5')
         replace(4, 'ddim_n = 25', 'ddim_n = 5')
         cells['original-13'].source += '\nctx_vector = ctx_vector[:config.num_samples]'
+        # Substitute only the transport in this test copy. The student loader
+        # still calls the Artifact API and never falls back to local weights.
+        replace(7, 'api = wandb.Api()', '''api = SimpleNamespace(artifact=lambda name, type: SimpleNamespace(
+        download=lambda: str(ROOT / '32-diffusion/data/weights'), logged_by=lambda: None))''')
     elif relative == '33-llm/05_train_llm_starter.ipynb':
         cells['original-09'].source += "\nds['train'] = ds['train'].select(range(16))\nds['test'] = ds['test'].select(range(8))"
         replace(11, '[900]', '[0]')

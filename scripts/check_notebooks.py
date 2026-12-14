@@ -43,7 +43,7 @@ def main():
     parser.add_argument('notebooks', nargs='*', help='Optional repo-relative notebook paths')
     args = parser.parse_args()
     os.environ.update(WANDB_MODE='offline', WANDB_API_KEY='',
-                      OPENAI_AGENTS_DISABLE_TRACING='1', WANDB_MODEL_ARTIFACT='', MPLBACKEND='Agg')
+                      OPENAI_AGENTS_DISABLE_TRACING='1', MPLBACKEND='Agg')
     if args.live:
         load_dotenv(ROOT / '.env', override=False)
         os.environ['OPENAI_API_KEY'] = os.getenv('OPENAI_API_KEY') or getpass.getpass('OpenAI API key (hidden; not saved): ')

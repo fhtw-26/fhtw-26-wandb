@@ -348,9 +348,7 @@
         "id": "original-13",
         "type": "markdown",
         "original_sha256": "d11fa5c6fd902687ce4267fe97e186311f55fdad9a7137a2d6f7a9b7830eb167",
-        "technical_reasons": [
-          "Explain why the old pretrained weights cannot be used with the repaired model."
-        ]
+        "technical_reasons": []
       },
       {
         "id": "original-14",
@@ -397,16 +395,14 @@
         "type": "code",
         "original_sha256": "82ef89e308afa62eb1077b4cdf0a4a8300b2310188694429ebf0bba8a320e9fd",
         "technical_reasons": [
-          "Replace the inaccessible/incompatible historical artifact with an explicitly configured artifact or the preceding training checkpoint."
+          "Use the byte-identical original pretrained model uploaded to fh-technikum-wien, as explicitly requested; the course account can download it without access to the old organization."
         ]
       },
       {
         "id": "original-05",
         "type": "markdown",
         "original_sha256": "cbb9a21c1b2dcc078308bb666d6ff56afd57991b77df96e6fb42dffdf05eb383",
-        "technical_reasons": [
-          "Document the required checkpoint compatibility and local fallback."
-        ]
+        "technical_reasons": []
       },
       {
         "id": "original-06",
@@ -419,7 +415,7 @@
         "type": "code",
         "original_sha256": "70eb648d282c28c432d37585feb11fa3bb7634238e3b403746f69a57f7d5a52c",
         "technical_reasons": [
-          "Load the versioned repaired checkpoint and reconstruct its actual architecture/noise schedule."
+          "Download the configured Artifact using the course key; accept its plain state_dict as well as newer checkpoints containing model/noise settings. Use weights_only=True; no local fallback or retraining prerequisite."
         ]
       },
       {
